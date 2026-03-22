@@ -2,7 +2,6 @@ import flet as ft
 import os
 import json
 from modules.cal import *
-from modules.info import *
 from modules.algoritmos import *
 from modules.gallery import *
 
@@ -107,7 +106,7 @@ def main(page: ft.Page):
 
 # -------------------------------------------------------------------------------
     # Ruta de medicamentos
-    RUTA_MEDS = os.path.abspath(os.path.join(os.path.dirname(__file__), "data", "meds"))
+    RUTA_MEDS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "storage", "data", "meds"))
     os.makedirs(RUTA_MEDS, exist_ok=True)
 
     def save_meds_to_json(meds_list):
