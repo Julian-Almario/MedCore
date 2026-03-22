@@ -471,10 +471,6 @@ def main(page: ft.Page):
             ft.NavigationBarDestination(
                 icon=ft.Icons.ENHANCE_PHOTO_TRANSLATE,
                 label="Ojo clinico"
-            ),
-            ft.NavigationBarDestination(
-                icon=ft.Icons.INFO_OUTLINED,
-                label="Info"
             )
         ],
     )
@@ -496,9 +492,6 @@ def main(page: ft.Page):
             main_content.controls.clear()
             page.appbar = None
             main_content.controls.append(gallery_page(page))
-        elif current_page_index == 4:
-            page.appbar = None
-            show_info()
 
     load_current_page()
     page.add(main_content)

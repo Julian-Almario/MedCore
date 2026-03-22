@@ -5,10 +5,8 @@ import shutil
 import time
 
 RUTA_IMAGENES = os.path.abspath(
-    os.path.join(os.path.dirname(__file__), "..", "data", "gallery")
+    os.path.join(os.path.dirname(__file__), "..", "assets", "gallery")
 )
-os.makedirs(RUTA_IMAGENES, exist_ok=True)
-
 EXTS = (".png", ".jpg", ".jpeg", ".webp", ".gif")
 
 
@@ -218,10 +216,10 @@ def gallery_page(page: ft.Page):
             if filtro and filtro not in archivo.lower():
                 continue
 
-            ruta = os.path.join(RUTA_IMAGENES, archivo)
+            src = f"gallery/{archivo}"
 
             thumb = ft.Container(
-                content=ft.Image(src=ruta, fit=ft.ImageFit.COVER),
+                content=ft.Image(src=src, fit=ft.ImageFit.COVER),
                 border_radius=15,
                 clip_behavior=ft.ClipBehavior.ANTI_ALIAS,
                 ink=True,
@@ -255,7 +253,7 @@ def gallery_page(page: ft.Page):
         current_view = "viewer"
 
         lista.controls.clear()
-        ruta = os.path.join(RUTA_IMAGENES, nombre)
+        src = f"gallery/{nombre}"
 
         visor = ft.Container(
             expand=True,
@@ -272,7 +270,7 @@ def gallery_page(page: ft.Page):
                     alignment=ft.alignment.center,
                     expand=True,
                     content=ft.Image(
-                        src=ruta,
+                        src=src,
                         fit=ft.ImageFit.CONTAIN,
                     ),
                 ),
