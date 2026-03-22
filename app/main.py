@@ -9,7 +9,7 @@ from modules.gallery import *
 def main(page: ft.Page):
     page.theme_mode = ft.ThemeMode.DARK
     page.adaptive = True
-    page.title = "MedCore"
+    page.title = "Jalmario MedCore Services"
 
     # Scroll personalizado
     page.theme = ft.Theme(
