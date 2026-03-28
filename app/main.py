@@ -351,13 +351,25 @@ def main(page: ft.Page):
             return ft.Row(
                 controls=[
                     ft.Container(
-                        content=ft.Text(titulo, size=14, weight=ft.FontWeight.BOLD, color=ft.Colors.BLUE_400),
+                        content=ft.Text(
+                            titulo,
+                            size=14,
+                            weight=ft.FontWeight.BOLD,
+                            color=ft.Colors.BLUE_400
+                        ),
                         width=150,
                         padding=ft.padding.symmetric(vertical=6),
                         alignment=ft.alignment.center_left
                     ),
                     ft.Container(
-                        content=ft.Text(contenido, size=14, color=ft.Colors.ON_SURFACE),
+                        content=ft.TextField(
+                            value=contenido,
+                            read_only=True,
+                            multiline=True,
+                            border=ft.InputBorder.NONE,
+                            text_size=14,
+                            bgcolor=ft.Colors.TRANSPARENT
+                        ),
                         padding=ft.padding.symmetric(vertical=6),
                         alignment=ft.alignment.center_left,
                         expand=True
@@ -434,12 +446,6 @@ def main(page: ft.Page):
         main_content.controls.clear()
         main_content.controls.append(pagina_medicamentos(page))
         page.update()
-    
-
-    def show_info():
-        main_content.controls.clear()
-        main_content.controls.append(info_page(page))
-        page.update()
 
 
     def on_navigation_change(e):
@@ -448,49 +454,75 @@ def main(page: ft.Page):
         load_current_page()
         page.update()
 
-    page.navigation_bar = ft.CupertinoNavigationBar(
-        selected_index=current_page_index,
-        bgcolor=PRIMARY_COLOR,
-        inactive_color=SELECT_COLOR,
-        active_color=TEXT_COLOR,
-        on_change=on_navigation_change,
-        destinations=[
-            ft.NavigationBarDestination(
+    
+    def handle_show_drawer(e):
+        page.drawer.open = True
+        page.update()
+
+
+    def handle_drawer_change(e):
+            nonlocal current_page_index
+
+            current_page_index = e.control.selected_index
+
+            # 1. Forzar el cierre explícito del drawer usando la API moderna
+            page.close(page.drawer)
+
+            # 2. Cambiar el contenido de la página
+            main_content.controls.clear()
+            load_current_page()
+
+    page.drawer = ft.NavigationDrawer(
+        on_change=handle_drawer_change,
+        controls=[
+            ft.Container(height=12),
+            ft.NavigationDrawerDestination(
                 icon=ft.Icons.CALCULATE_OUTLINED,
-                label="Calculadoras"
+                label="Calculadoras",
             ),
-            ft.NavigationBarDestination(
+            ft.NavigationDrawerDestination(
                 icon=ft.Icons.NEWSPAPER,
-                label="Algoritmos y guias"
+                label="Algoritmos y guias",
             ),
-            ft.NavigationBarDestination(
+            ft.NavigationDrawerDestination(
                 icon=ft.Icons.LOCAL_PHARMACY_OUTLINED,
-                label="Medicamentos"
+                label="Medicamentos",
             ),
-            ft.NavigationBarDestination(
+            ft.NavigationDrawerDestination(
                 icon=ft.Icons.ENHANCE_PHOTO_TRANSLATE,
-                label="Ojo clinico"
-            )
+                label="Ojo clinico",
+            ),
         ],
     )
 
+    def build_main_appbar():
+        return ft.AppBar(
+            title=ft.Text("Jalmario MedCore Services"),
+            bgcolor=ft.Colors.TRANSPARENT,
+            leading=ft.IconButton(
+                icon=ft.Icons.MENU,
+                on_click=lambda e: (
+                    setattr(page.drawer, "open", True),
+                    page.update()
+                )
+            )
+        )
 
     # Paginacion
     def load_current_page():
+        main_content.controls.clear()
+        page.appbar = build_main_appbar()
+
         if current_page_index == 0:
-            page.appbar = None
             show_cals()
         elif current_page_index == 1:
-            main_content.controls.clear()
-            page.appbar = None
             main_content.controls.append(algoritmos_and_note_page(page))
         elif current_page_index == 2:
-            page.appbar = None
             show_meds()
         elif current_page_index == 3:
-            main_content.controls.clear()
-            page.appbar = None
             main_content.controls.append(gallery_page(page))
+
+        page.update()
 
     load_current_page()
     page.add(main_content)

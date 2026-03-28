@@ -19,9 +19,9 @@ copyright = "Copyright (C) 2025 by Julian Almario"
 
 app.module = "main"
 app.path = "app"
-splash.web = false
-splash.ios = false
-splash.android = false
+splash.web = true
+splash.ios = true
+splash.android = true
 
 
 [tool.flet.android.signing]
