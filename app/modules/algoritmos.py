@@ -3,7 +3,7 @@ import flet as ft
 import re
 
 RUTA_NOTAS = os.path.abspath(
-    os.path.join(os.path.dirname(__file__), "..", "..", "storage", "data", "guias")
+    os.path.join(os.path.dirname(__file__), "..", "storage", "data", "guias")
 )
 os.makedirs(RUTA_NOTAS, exist_ok=True)
 
