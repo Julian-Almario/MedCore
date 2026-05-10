@@ -4,6 +4,8 @@ import json
 from modules.cal import *
 from modules.algoritmos import *
 from modules.gallery import *
+from modules.calmed import *
+
 
 def main(page: ft.Page):
     page.theme_mode = ft.ThemeMode.DARK
@@ -442,6 +444,11 @@ def main(page: ft.Page):
         main_content.controls.append(build_fixed_page(calculadoras, "Buscar calculadora..."))
         page.update()
 
+    def show_meds_cals():
+        main_content.controls.clear()
+        main_content.controls.append(build_fixed_page(calculadorasmed, "Calcular medicamento"))
+        page.update()
+
     def show_meds():
         main_content.controls.clear()
         main_content.controls.append(pagina_medicamentos(page))
@@ -481,6 +488,10 @@ def main(page: ft.Page):
                 label="Calculadoras",
             ),
             ft.NavigationDrawerDestination(
+                icon=ft.Icons.CALCULATE_OUTLINED,
+                label="Calculo de Medicamentos",
+            ),
+            ft.NavigationDrawerDestination(
                 icon=ft.Icons.NEWSPAPER,
                 label="Algoritmos y guias",
             ),
@@ -516,10 +527,12 @@ def main(page: ft.Page):
         if current_page_index == 0:
             show_cals()
         elif current_page_index == 1:
-            main_content.controls.append(algoritmos_and_note_page(page))
+            show_meds_cals()
         elif current_page_index == 2:
-            show_meds()
+            main_content.controls.append(algoritmos_and_note_page(page))
         elif current_page_index == 3:
+            show_meds()
+        elif current_page_index == 4:
             main_content.controls.append(gallery_page(page))
 
         page.update()
