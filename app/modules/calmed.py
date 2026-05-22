@@ -3,8 +3,13 @@ from calculadorasmedicamentos.meds import *
 
 calculadorasmed = [
         {
-            "titulo": "Indice de masa corporal",
-            "tags": ["imc", "peso", "altura", "nutrición", "bmi"],
-            "componente": imc()
+            "titulo": "Liquidos pediatria",
+            "tags": ["liquidos", "pediatria", "electrolitos"],
+            "componente": liquidos_pediatria()
+        },
+        {
+            "titulo": "Liquidos en adultos",
+            "tags": ["liquidos", "adutlos", "electrolitos"],
+            "componente": liquidos_adultos()
         }
     ]

@@ -9,7 +9,6 @@ from calculadoras.ginecologia import *
 from calculadoras.cardio import *
 from calculadoras.abdomen import *
 from calculadoras.neuro import *
-from calculadoras.liquidos import *
 from calculadoras.pediatria import *
 from calculadoras.cirugia import *
 
