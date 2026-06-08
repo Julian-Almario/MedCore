@@ -460,51 +460,38 @@ def main(page: ft.Page):
         current_page_index = e.control.selected_index
         load_current_page()
         page.update()
-
     
-    def handle_show_drawer(e):
-        page.drawer.open = True
-        page.update()
+    main_content = ft.Column(expand=True)
 
-
-    def handle_drawer_change(e):
-            nonlocal current_page_index
-
-            current_page_index = e.control.selected_index
-
-            # 1. Forzar el cierre explícito del drawer usando la API moderna
-            page.close(page.drawer)
-
-            # 2. Cambiar el contenido de la página
-            main_content.controls.clear()
-            load_current_page()
-
-    page.drawer = ft.NavigationDrawer(
-        on_change=handle_drawer_change,
-        controls=[
-            ft.Container(height=12),
-            ft.NavigationDrawerDestination(
-                icon=ft.Icons.CALCULATE_OUTLINED,
-                label="Calculadoras",
-            ),
-            ft.NavigationDrawerDestination(
-                icon=ft.Icons.CALCULATE_OUTLINED,
-                label="Calculo de Medicamentos",
-            ),
-            ft.NavigationDrawerDestination(
-                icon=ft.Icons.NEWSPAPER,
-                label="Algoritmos y guias",
-            ),
-            ft.NavigationDrawerDestination(
-                icon=ft.Icons.LOCAL_PHARMACY_OUTLINED,
-                label="Medicamentos",
-            ),
-            ft.NavigationDrawerDestination(
-                icon=ft.Icons.ENHANCE_PHOTO_TRANSLATE,
-                label="Ojo clinico",
-            ),
-        ],
-    )
+    page.navigation_bar = ft.CupertinoNavigationBar(
+    bgcolor=PRIMARY_COLOR,
+    inactive_color=ft.Colors.GREY,
+    active_color=ft.Colors.BLUE,
+    selected_index=0,
+    on_change=on_navigation_change,
+    destinations=[
+        ft.NavigationBarDestination(
+            icon=ft.Icons.CALCULATE_OUTLINED,
+            label="Calculadoras",
+        ),
+        ft.NavigationBarDestination(
+            icon=ft.Icons.MEDICATION_OUTLINED,
+            label="Meds",
+        ),
+        ft.NavigationBarDestination(
+            icon=ft.Icons.NEWSPAPER,
+            label="Guías",
+        ),
+        ft.NavigationBarDestination(
+            icon=ft.Icons.LOCAL_PHARMACY_OUTLINED,
+            label="DB Fármacos",
+        ),
+        ft.NavigationBarDestination(
+            icon=ft.Icons.PHOTO_LIBRARY_OUTLINED,
+            label="Galería",
+        ),
+    ],
+)
 
     def build_main_appbar():
         return ft.AppBar(
