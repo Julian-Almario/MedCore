@@ -1,6 +1,7 @@
 import flet as ft
 import os
 import json
+import threading
 from modules.cal import *
 from modules.algoritmos import *
 from modules.gallery import *
@@ -179,10 +180,11 @@ def main(page: ft.Page):
             if e.pixels >= e.max_scroll_extent - 150:
                 cargar_mas()
 
-        def filtrar_items(e):
-            nonlocal current_data, current_index
+        # --- APLICACIÓN DEL TEMPORIZADOR (DEBOUNCE) ---
+        timer_meds = [None]
 
-            filtro = (e.control.value or "").lower()
+        def ejecutar_busqueda_meds(filtro):
+            nonlocal current_data, current_index
 
             if not filtro:
                 current_data = all_meds
@@ -211,6 +213,18 @@ def main(page: ft.Page):
                 cargar_mas(False)
 
             page.update()
+
+        def filtrar_items(e):
+            # Cancelamos la búsqueda anterior si el usuario sigue escribiendo
+            if timer_meds[0] is not None:
+                timer_meds[0].cancel()
+                
+            filtro = (e.control.value or "").lower()
+            
+            # Iniciamos el temporizador de 0.4 segundos (400ms)
+            timer_meds[0] = threading.Timer(0.4, ejecutar_busqueda_meds, args=[filtro])
+            timer_meds[0].start()
+        # --- FIN DE LA APLICACIÓN DEL TEMPORIZADOR ---
 
         if current_data:
             cargar_mas(False)
@@ -247,7 +261,6 @@ def main(page: ft.Page):
                 on_scroll=on_scroll,
             ),
         )
-
 
 
 # -------------------------------------------------------------------------------
