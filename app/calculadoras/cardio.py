@@ -234,7 +234,7 @@ def criterios_wells_tep():
     checkboxes = []
 
     resultado_texto = ft.Text(
-        "Puntaje Wells EP: -",
+        "Puntaje Wells TEP: -",
         style=ft.TextThemeStyle.HEADLINE_SMALL,
         color=TEXT_COLOR,
         text_align=ft.TextAlign.CENTER
@@ -249,7 +249,7 @@ def criterios_wells_tep():
 
     def calcular_wells_ep(e=None):
         puntaje = sum(valor for cb, valor in checkboxes if cb.value)
-        resultado_texto.value = f"Puntaje Wells EP: {puntaje:.1f}"
+        resultado_texto.value = f"Puntaje Wells TEP: {puntaje:.1f}"
 
         if puntaje > 6:
             riesgo = "Alto riesgo de embolia pulmonar"
@@ -294,7 +294,7 @@ def criterios_wells_tep():
             for cb, _ in checkboxes:
                 cb.value = False
                 cb.update()
-            resultado_texto.value = "Puntaje Wells EP: -"
+            resultado_texto.value = "Puntaje Wells TEP: -"
             riesgo_texto.value = ""
             resultado_texto.update()
             riesgo_texto.update()
@@ -477,3 +477,114 @@ def pesi_score_tep():
         ]
     )
 
+def criterios_padua():
+    criterios = [
+        ("Cáncer activo", 3),
+        ("TVP previa", 3),
+        ("Movilidad reducida", 3),
+        ("Trombofilia", 3),
+        ("Cirugia/Traumas recientes <1 mes", 2),
+        ("Edad > 70 años", 1),
+        ("Insuficiencia cardiaca o respiratoria", 1),
+        ("IAM O ACV isquemico", 1),
+        ("Infeccion aguda o enfermedad Reumatologica", 1),
+        ("Obesidad IMC > 30", 1),
+        ("Tratamiento hormonal en curso", 1),
+    ]
+
+    checkboxes = []
+
+    resultado_texto = ft.Text(
+        "PADUA score: -",
+        style=ft.TextThemeStyle.HEADLINE_SMALL,
+        color=TEXT_COLOR,
+        text_align=ft.TextAlign.CENTER
+    )
+
+    riesgo_texto = ft.Text(
+        "",
+        style=ft.TextThemeStyle.TITLE_MEDIUM,
+        color=TEXT_COLOR,
+        text_align=ft.TextAlign.CENTER
+    )
+
+    def calcular_wells(e=None):
+        puntaje = sum(valor for cb, valor in checkboxes if cb.value)
+        resultado_texto.value = f"PADUA score: {puntaje}"
+
+        if puntaje <= 3:
+            riesgo = "Bajo riesgo de trombosis"
+            riesgo_texto.color = "green"
+        else:
+            riesgo = "Alto riesgo de trombosis"
+            riesgo_texto.color = "orange"
+
+        riesgo_texto.value = riesgo
+        resultado_texto.update()
+        riesgo_texto.update()
+
+
+    def construir_tabla(criterios, checkboxes):
+        filas = []
+        for texto, valor in criterios:
+            chk = ft.Checkbox(value=False, on_change=calcular_wells)
+            checkboxes.append((chk, valor))
+            fila = ft.Row(
+                controls=[
+                    ft.Container(ft.Text(texto, color=TEXT_COLOR), expand=True),
+                    ft.Container(ft.Text(f"{valor:+}", color=TEXT_COLOR), width=30, alignment=ft.alignment.center_right),
+                    ft.Container(chk, alignment=ft.alignment.center_right)
+                ],
+                alignment=ft.MainAxisAlignment.SPACE_BETWEEN
+            )
+            filas.append(fila)
+        return filas
+
+    panel_ref = ft.Ref[ft.ExpansionPanel]()
+    panel_list_ref = ft.Ref[ft.ExpansionPanelList]()
+
+    def on_expand_change(e):
+        panel = panel_ref.current
+        is_expanded = panel.expanded
+        panel.bgcolor = SECONDARY_COLOR if is_expanded else PRIMARY_COLOR
+        panel.update()
+        if not is_expanded:
+            for cb, _ in checkboxes:
+                cb.value = False
+                cb.update()
+            resultado_texto.value = "PADUA score: -"
+            riesgo_texto.value = ""
+            resultado_texto.update()
+            riesgo_texto.update()
+
+    return ft.ExpansionPanelList(
+        ref=panel_list_ref,
+        on_change=on_expand_change,
+        expand_icon_color=TEXT_COLOR,
+        elevation=8,
+        divider_color=TEXT_COLOR,
+        controls=[
+            ft.ExpansionPanel(
+                ref=panel_ref,
+                header=ft.ListTile(
+                    title=ft.Text("PADUA Score Tromboprofilaxis", color=TEXT_COLOR),
+                    subtitle=ft.Text("Tromboprofilaxis", size=SUBTITLE_SIZE, color=TEXT_COLOR)
+                ),
+                content=ft.Container(
+                    content=ft.Column(
+                        controls=[
+                            *construir_tabla(criterios, checkboxes),
+                            ft.Divider(),
+                            resultado_texto,
+                            riesgo_texto
+                        ],
+                        spacing=10,
+                        horizontal_alignment=ft.CrossAxisAlignment.CENTER
+                    ),
+                    padding=ft.padding.symmetric(vertical=25, horizontal=45),
+                ),
+                bgcolor=PRIMARY_COLOR,
+                expanded=False,
+            )
+        ]
+    )

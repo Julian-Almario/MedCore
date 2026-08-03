@@ -147,5 +147,10 @@ calculadoras = [
             "titulo": "PAS Score apendicitis",
             "tags": ["cirugia", "apendicitis", "pediatria"],
             "componente": criterios_pas()
+        },
+        {
+            "titulo": "PADUA score tromboprofilaxis",
+            "tags": ["anticuagulacion", "tromboprofilaxis", "medicina interna"],
+            "componente": criterios_padua()
         }
     ]
