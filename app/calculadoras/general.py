@@ -453,3 +453,136 @@ def indice_choque():
             )
         ],
     )
+
+
+
+def pafi2():
+    # Campos de entrada
+    na_field = ft.TextField(
+        label="Sodio (Na⁺) mEq/L",
+        hint_text="Ej: 140",
+        keyboard_type=ft.KeyboardType.NUMBER,
+        text_align=ft.TextAlign.CENTER,
+        width=250
+    )
+
+    k_field = ft.TextField(
+        label="Potasio (K⁺) mEq/L",
+        hint_text="Ej: 4.0",
+        keyboard_type=ft.KeyboardType.NUMBER,
+        text_align=ft.TextAlign.CENTER,
+        width=250
+    )
+
+    cl_field = ft.TextField(
+        label="Cloro (Cl⁻) mEq/L",
+        hint_text="Ej: 100",
+        keyboard_type=ft.KeyboardType.NUMBER,
+        text_align=ft.TextAlign.CENTER,
+        width=250
+    )
+
+    hco3_field = ft.TextField(
+        label="Bicarbonato (HCO₃⁻) mEq/L",
+        hint_text="Ej: 24",
+        keyboard_type=ft.KeyboardType.NUMBER,
+        text_align=ft.TextAlign.CENTER,
+        width=250
+    )
+
+    resultado_texto = ft.Text(
+        "Anion Gap: -",
+        style=ft.TextThemeStyle.HEADLINE_SMALL,
+        color=TEXT_COLOR,
+        text_align=ft.TextAlign.CENTER
+    )
+
+    formula_text = ft.Text(
+        "Fórmula usada: (Na⁺ + K⁺) - (Cl⁻ + HCO₃⁻)",
+        color=TEXT_COLOR,
+        size=14,
+        text_align=ft.TextAlign.CENTER
+    )
+
+    def calcular_anion_gap(e):
+        try:
+            na = float(na_field.value.replace(',', '.'))
+            k = float(k_field.value.replace(',', '.'))
+            cl = float(cl_field.value.replace(',', '.'))
+            hco3 = float(hco3_field.value.replace(',', '.'))
+
+            anion_gap = (na + k) - (cl + hco3)
+            resultado_texto.value = f"Anion Gap: {anion_gap:.2f} mEq/L"
+            formula_text.value = (f"Fórmula usada: ({na} + {k}) - ({cl} + {hco3}) = {anion_gap:.2f}")
+        except ValueError:
+            resultado_texto.value = "Anion Gap: Valor inválido"
+            formula_text.value = "Fórmula usada: (Na⁺ + K⁺) - (Cl⁻ + HCO₃⁻)"
+
+        resultado_texto.update()
+        formula_text.update()
+
+    na_field.on_change = calcular_anion_gap
+    k_field.on_change = calcular_anion_gap
+    cl_field.on_change = calcular_anion_gap
+    hco3_field.on_change = calcular_anion_gap
+
+    panel_ref = ft.Ref[ft.ExpansionPanel]()
+    panel_list_ref = ft.Ref[ft.ExpansionPanelList]()
+
+    def on_expand_change(e):
+        panel = panel_ref.current
+        is_expanded = panel.expanded
+        panel.bgcolor = SECONDARY_COLOR if is_expanded else PRIMARY_COLOR
+        panel.update()
+        if not is_expanded:
+            na_field.value = ""
+            k_field.value = ""
+            cl_field.value = ""
+            hco3_field.value = ""
+            resultado_texto.value = "Anion Gap: -"
+            formula_text.value = "Fórmula usada: (Na⁺ + K⁺) - (Cl⁻ + HCO₃⁻)"
+            na_field.update()
+            k_field.update()
+            cl_field.update()
+            hco3_field.update()
+            resultado_texto.update()
+            formula_text.update()
+
+    return ft.ExpansionPanelList(
+        ref=panel_list_ref,
+        on_change=on_expand_change,
+        expand_icon_color=TEXT_COLOR,
+        elevation=8,
+        divider_color=TEXT_COLOR,
+        controls=[
+            ft.ExpansionPanel(
+                ref=panel_ref,
+                header=ft.ListTile(
+                    title=ft.Text("Anion Gap", text_align=ft.TextAlign.LEFT, color=TEXT_COLOR)
+                ),
+                content=ft.Container(
+                    content=ft.Column(
+                        controls=[
+                            ft.Column(
+                                controls=[
+                                    na_field,
+                                    k_field,
+                                    cl_field,
+                                    hco3_field,
+                                ],
+                                spacing=8,
+                                horizontal_alignment=ft.CrossAxisAlignment.CENTER
+                            ),
+                            ft.Row([formula_text], alignment=ft.MainAxisAlignment.CENTER),
+                            ft.Row([resultado_texto], alignment=ft.MainAxisAlignment.CENTER)
+                        ],
+                        spacing=15,
+                        horizontal_alignment=ft.CrossAxisAlignment.CENTER
+                    ),
+                    padding=ft.padding.all(10)
+                ),
+                bgcolor=PRIMARY_COLOR,
+                expanded=False,
+            )
+        ],
+    )
