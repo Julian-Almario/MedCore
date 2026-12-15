@@ -3,7 +3,7 @@ import os
 import json
 import threading
 from modules.cal import *
-from modules.algoritmos import *
+from modules.notes import *
 from modules.gallery import *
 from modules.calmed import *
 

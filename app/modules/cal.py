@@ -7,7 +7,6 @@ from calculadoras.infectologia import *
 from calculadoras.ginecologia import *
 from calculadoras.cardio import *
 from calculadoras.neuro import *
-from calculadoras.pediatria import *
 from calculadoras.cirugia import *
 
 calculadoras = [
