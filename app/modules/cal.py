@@ -1,5 +1,4 @@
 import flet as ft
-from calculadoras.electrolitos import *
 from calculadoras.mate import *
 from calculadoras.general import *
 from calculadoras.renal import *
@@ -7,7 +6,6 @@ from calculadoras.reumatologia import *
 from calculadoras.infectologia import *
 from calculadoras.ginecologia import *
 from calculadoras.cardio import *
-from calculadoras.abdomen import *
 from calculadoras.neuro import *
 from calculadoras.pediatria import *
 from calculadoras.cirugia import *
@@ -37,11 +35,6 @@ calculadoras = [
             "titulo": "Criterios SLICC para diagnóstico de LES",
             "tags": ["lupus", "inmunologia", "criterios"],
             "componente": slicc_page()
-        },
-        {
-            "titulo": "qSOFA (Sepsis)",
-            "tags": ["sepsis", "adultos", "criterios"],
-            "componente": qsofa()
         },
         {
             "titulo": "Sofa Score (Sepsis)",
