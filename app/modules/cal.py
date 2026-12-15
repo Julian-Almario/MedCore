@@ -1,13 +1,13 @@
 import flet as ft
-from calculadoras.mate import *
-from calculadoras.general import *
-from calculadoras.renal import *
-from calculadoras.reumatologia import *
-from calculadoras.infectologia import *
-from calculadoras.ginecologia import *
-from calculadoras.cardio import *
-from calculadoras.neuro import *
-from calculadoras.cirugia import *
+from component.mate import *
+from component.general import *
+from component.renal import *
+from component.reumatologia import *
+from component.infectologia import *
+from component.ginecologia import *
+from component.cardio import *
+from component.neuro import *
+from component.cirugia import *
 
 calculadoras = [
         {
@@ -19,11 +19,6 @@ calculadoras = [
             "titulo": "Regla de tres (Directa)",
             "tags": ["proporciones", "aritmética", "matemática"],
             "componente": regla_de_tres()
-        },
-        {
-            "titulo": "Talla medio parental",
-            "tags": ["crecimiento", "niños", "pediatría", "estatura", "genética"],
-            "componente": talla_medioparental()
         },
         {
             "titulo": "TFG Ecuación de Schwartz 2009",
@@ -64,11 +59,6 @@ calculadoras = [
             "titulo": "Edad prematura corregida",
             "tags": ["ginecologia", "pediatria"],
             "componente": edad_corregida_prematuro()
-        },
-        {
-            "titulo": "Presion arterial media (PAM)",
-            "tags": ["cardiología", "presión arterial", "PAM"],
-            "componente": presion_arterial_media()
         },
         {
             "titulo": "Criterios de Wells para TVP",

@@ -485,19 +485,19 @@ def main(page: ft.Page):
     destinations=[
         ft.NavigationBarDestination(
             icon=ft.Icons.CALCULATE_OUTLINED,
-            label="Calculadoras",
+            label="Scores",
         ),
         ft.NavigationBarDestination(
             icon=ft.Icons.MEDICATION_OUTLINED,
-            label="Meds",
-        ),
-        ft.NavigationBarDestination(
-            icon=ft.Icons.NEWSPAPER,
-            label="Guías",
+            label="Calculadoras",
         ),
         ft.NavigationBarDestination(
             icon=ft.Icons.LOCAL_PHARMACY_OUTLINED,
             label="DB Fármacos",
+        ),
+        ft.NavigationBarDestination(
+            icon=ft.Icons.NEWSPAPER,
+            label="Guías",
         ),
         ft.NavigationBarDestination(
             icon=ft.Icons.PHOTO_LIBRARY_OUTLINED,
@@ -529,9 +529,9 @@ def main(page: ft.Page):
         elif current_page_index == 1:
             show_meds_cals()
         elif current_page_index == 2:
-            main_content.controls.append(algoritmos_and_note_page(page))
-        elif current_page_index == 3:
             show_meds()
+        elif current_page_index == 3:
+            main_content.controls.append(algoritmos_and_note_page(page))
         elif current_page_index == 4:
             main_content.controls.append(gallery_page(page))
 

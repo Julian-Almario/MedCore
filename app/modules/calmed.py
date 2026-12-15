@@ -1,5 +1,5 @@
 import flet
-from calculadorasmedicamentos.meds import *
+from component.meds import *
 
 calculadorasmed = [
         {
