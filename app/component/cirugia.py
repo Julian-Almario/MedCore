@@ -1,8 +1,6 @@
 import flet as ft
 from modules.colors import *
 
-
-
 def tg18_colecistitis():
 
     criterios_A = [

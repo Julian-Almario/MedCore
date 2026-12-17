@@ -52,6 +52,13 @@ def liquidos_adultos():
         value="Normal"
     )
 
+    resultado_cc_hora = ft.Text(
+        "Líquidos hora: -",
+        style=ft.TextThemeStyle.HEADLINE_SMALL,
+        color=TEXT_COLOR,
+        text_align=ft.TextAlign.CENTER
+    )
+
     resultado_basal = ft.Text(
         "Líquidos basales: -",
         style=ft.TextThemeStyle.HEADLINE_SMALL,
@@ -79,28 +86,34 @@ def liquidos_adultos():
 
             if tipo_paciente.value == "Restrictivo":
                 basal_ml = peso * BASAL_RESTRICTIVO
+                cc_hora = basal_ml / 24
                 bolo_ml = peso * BOLO_RESTRICTIVO
                 factor = BASAL_RESTRICTIVO
 
             elif tipo_paciente.value == "Tercer espacio":
                 basal_ml = peso * BASAL_TERCER_ESPACIO
+                cc_hora = basal_ml / 24
                 bolo_ml = peso * BOLO_NORMAL
                 factor = BASAL_TERCER_ESPACIO
 
             else:  # Normal
                 basal_ml = peso * BASAL_NORMAL
+                cc_hora = basal_ml  / 24
                 bolo_ml = peso * BOLO_NORMAL
                 factor = BASAL_NORMAL
 
+            resultado_cc_hora.value = f"Liquidos hora: {cc_hora:.0f}cc/hora"
             resultado_basal.value = f"Líquidos basales: {basal_ml:.0f} ml/día"
             resultado_bolo.value = f"Bolo sugerido: {bolo_ml:.0f} ml"
             formula_text.value = f"Fórmula: {peso} kg x {factor} ml/kg"
 
         except ValueError:
+            resultado_cc_hora.value = "Líquidos hora: -"
             resultado_basal.value = "Líquidos basales: -"
             resultado_bolo.value = "Bolo sugerido: -"
             formula_text.value = ""
 
+        resultado_cc_hora.update()
         resultado_basal.update()
         resultado_bolo.update()
         formula_text.update()
@@ -119,6 +132,7 @@ def liquidos_adultos():
         if not is_expanded:
             peso_field.value = ""
             tipo_paciente.value = "Normal"
+            resultado_cc_hora.value = "Líquidos hora: -"
             resultado_basal.value = "Líquidos basales: -"
             resultado_bolo.value = "Bolo sugerido: -"
             formula_text.value = ""
@@ -138,7 +152,7 @@ def liquidos_adultos():
             ft.ExpansionPanel(
                 ref=panel_ref,
                 header=ft.ListTile(
-                    title=ft.Text("líquidos en adultos (EXPERIMENTAL)", color=TEXT_COLOR)
+                    title=ft.Text("líquidos en adultos", color=TEXT_COLOR)
                 ),
                 content=ft.Container(
                     content=ft.Column(
@@ -146,6 +160,7 @@ def liquidos_adultos():
                             peso_field,
                             tipo_paciente,
                             ft.Divider(),
+                            resultado_cc_hora,
                             resultado_basal,
                             resultado_bolo,
                             formula_text,
